@@ -14,7 +14,9 @@ HaGeZi **Pro mini** 与 **TIF mini** 的忠实合并版：一份清单同时覆�
 | 用途 | 地址 |
 |:-|:-|
 | 原始链接 | `https://raw.githubusercontent.com/LucentDNS/LucentDNS-Merged/dist/filter.txt` |
-| 加速链接 | `https://gh-proxy.com/https://raw.githubusercontent.com/LucentDNS/LucentDNS-Merged/dist/filter.txt` |
+| 加速链接 | `https://v4.gh-proxy.org/https://raw.githubusercontent.com/LucentDNS/LucentDNS-Merged/dist/filter.txt` |
+
+> 原始链接在国内部分网络会被阻断（实测 `Connection reset`）。加速链接由第三方中转，内容与源文件一致，若不可用请换用其它镜像或自行代理。
 
 - **AdGuard for Android**：设置 → DNS filtering → DNS requests blocking → `+ New DNS filter` → 粘贴链接
 - **AdGuard Home**：过滤器 → DNS 黑名单 → 添加黑名单 → 粘贴链接
