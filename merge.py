@@ -29,7 +29,7 @@ OUT = os.path.join(HERE, "filter.txt")
 REPORT = os.path.join(CACHE, "merge_report.md")
 
 REPO = "https://github.com/LucentDNS/LucentDNS-Merged"
-EXPIRES = "12 hours"          # 上游约 8 小时更新一次，成品 6 小时重建，客户端最多落后 12 小时
+EXPIRES = "6 hours"           # 每 3 小时重建一次，客户端每 6 小时回源，最坏延迟 9 小时
 RULE = re.compile(r"^(@@)?\|\|([a-zA-Z0-9._\-]+)\^(\$(.+))?$")
 
 

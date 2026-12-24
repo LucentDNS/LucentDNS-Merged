@@ -2,8 +2,8 @@ name: update-filter
 
 on:
   schedule:
-    # 每 6 小时第 17 分；上游约 8 小时更新一次
-    - cron: "17 */6 * * *"
+    # 每 3 小时第 7 分（UTC）。错开整点，避开 GitHub 定时队列最拥堵的时段
+    - cron: "7 */3 * * *"
   workflow_dispatch: {}
 
 permissions:
