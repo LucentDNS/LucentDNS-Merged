@@ -29,6 +29,9 @@ jobs:
       - name: 合并上游（pro.mini + tif.mini）
         run: python merge.py --refresh --repo "${{ github.server_url }}/${{ github.repository }}"
 
+      - name: 独立验收（发现不一致即中止发布）
+        run: python verify.py
+
       - name: 发布到 dist 分支
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

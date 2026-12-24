@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """独立性验收：不信任 merge.py 的输出，从零重新判定 filter.txt 是否等价于"两个上游都启用"。"""
-import os, random, re, string
+import os, random, re, string, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, ".cache")
@@ -97,5 +97,10 @@ print("样本总数               : %d" % len(samples))
 print("判定不一致             : %d" % len(mismatch))
 print("多拦（合并不该拦）     : %d" % len(overblock))
 print("漏拦（合并该拦没拦）   : %d" % len(underblock))
-print("\n结论: %s" % ("等价，合并版与同时启用两个上游无行为差异" if not mismatch else "存在差异，需排查"))
+problems = (len(union - dm) + len(dm - union) + len(mismatch)
+            + (0 if rules_m == sorted(rules_m) else 1)
+            + (0 if raw_m.count(b"\r\n") == 0 else 1))
+print("\n结论: %s" % ("等价，合并版与同时启用两个上游无行为差异" if not problems
+                     else "存在 %d 项差异，需排查" % problems))
+sys.exit(1 if problems else 0)
 
