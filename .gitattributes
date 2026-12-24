@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# 脚本与工作流必须 LF，否则在 Linux runner 上会因 \r 报错
+*.sh   text eol=lf
+*.yml  text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf

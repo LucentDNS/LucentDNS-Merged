@@ -1,0 +1,36 @@
+name: update-filter
+
+on:
+  schedule:
+    # 每 6 小时第 17 分；上游约 8 小时更新一次
+    - cron: "17 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-filter
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 合并上游（pro.mini + tif.mini）
+        run: python merge.py --refresh --repo "${{ github.server_url }}/${{ github.repository }}"
+
+      - name: 发布到 dist 分支
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: bash publish.sh

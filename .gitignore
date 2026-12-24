@@ -1,0 +1,7 @@
+# 构建缓存与生成物（均不进仓库）
+.cache/
+__pycache__/
+*.pyc
+
+# 生成成品：发布在 dist 分支，由 publish.sh 推送，不进入 main
+filter.txt
